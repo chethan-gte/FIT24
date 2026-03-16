@@ -179,70 +179,140 @@
     <div class="sidebar">
         <img src="/img/logo.png" alt="FIT24" class="logo">
         <ul class="nav-list">
-            <li class="nav-item active"><i class="fa-solid fa-chart-line"></i> Dashboard</li>
-            <li class="nav-item"><i class="fa-solid fa-users"></i> Users</li>
-            <li class="nav-item"><i class="fa-solid fa-credit-card"></i> Payments</li>
-            <li class="nav-item"><i class="fa-solid fa-dumbbell"></i> Trainers</li>
+            <li class="nav-item active" onclick="window.location.href='/admin'"><i class="fa-solid fa-chart-line"></i>
+                Dashboard</li>
+            <li class="nav-item"
+                onclick="document.querySelector('#registrationsSection').scrollIntoView({behavior: 'smooth'})"><i
+                    class="fa-solid fa-users"></i> Registered Members</li>
+            <li class="nav-item" onclick="document.querySelector('#leadsSection').scrollIntoView({behavior: 'smooth'})">
+                <i class="fa-solid fa-comments"></i> WhatsApp Leads
+            </li>
         </ul>
         <button class="logout-btn" onclick="sessionStorage.clear(); window.location.href='/'">Logout</button>
     </div>
     <div class="main-content">
         <div class="header">
-            <h1>ADMIN PANEL</h1>
-            <div style="color: var(--muted)">Welcome, <strong>Admin</strong></div>
+            <h1>ANALYTICS PANEL</h1>
+            <div style="color: var(--muted)">Welcome back, <strong>Admin</strong></div>
         </div>
 
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-value">1,248</div>
-                <div class="stat-label">Total Members</div>
+                <div class="stat-value" id="totalMembers">0</div>
+                <div class="stat-label">Registered Members</div>
             </div>
             <div class="stat-card">
-                <div class="stat-value">₹4.2L</div>
-                <div class="stat-label">Monthly Revenue</div>
+                <div class="stat-value" id="totalLeads">0</div>
+                <div class="stat-label">Total Leads (Chat)</div>
             </div>
             <div class="stat-card">
-                <div class="stat-value">12</div>
-                <div class="stat-label">Active Trainers</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value">45</div>
-                <div class="stat-label">Leads Today</div>
+                <div class="stat-value" id="leadsToday">0</div>
+                <div class="stat-label">Pending Reviews</div>
             </div>
         </div>
 
-        <h2 style="font-family: 'Bebas Neue', sans-serif; margin-bottom: 20px;">Recent Registrations</h2>
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th>Member</th>
-                    <th>Plan</th>
-                    <th>Status</th>
-                    <th>Joined</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Rohan Mehta</td>
-                    <td>Annual Elite</td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>2 hours ago</td>
-                </tr>
-                <tr>
-                    <td>Priya Sharma</td>
-                    <td>6 Months</td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>5 hours ago</td>
-                </tr>
-                <tr>
-                    <td>Arjun Nair</td>
-                    <td>Monthly</td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>Yesterday</td>
-                </tr>
-            </tbody>
-        </table>
+        <div id="registrationsSection">
+            <h2
+                style="font-family: 'Bebas Neue', sans-serif; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-users-gear" style="color: var(--red)"></i> REGISTERED MEMBERS
+            </h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Contact</th>
+                        <th>Address</th>
+                        <th>Signature</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    <!-- Data will be injected here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="leadsSection" style="margin-top: 60px;">
+            <h2
+                style="font-family: 'Bebas Neue', sans-serif; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-comment-dots" style="color: #25D366"></i> WHATSAPP ENQUIRIES
+            </h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Enquirer</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="leadTableBody">
+                    <!-- Data will be injected here -->
+                </tbody>
+            </table>
+        </div>
     </div>
+
+    <script>
+        async function fetchData() {
+            try {
+                // Fetch Registered Users
+                const userRes = await fetch('/api/admin/users');
+                const users = await userRes.json();
+
+                // Fetch WhatsApp Leads
+                const leadRes = await fetch('/api/admin/leads');
+                const leads = await leadRes.json();
+
+                // Update Analytics Cards
+                document.getElementById('totalMembers').textContent = users.length;
+                document.getElementById('totalLeads').textContent = leads.length;
+                document.getElementById('leadsToday').textContent = leads.length;
+
+                // Update Users Table
+                const userTable = document.getElementById('userTableBody');
+                if (users.length === 0) {
+                    userTable.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:30px;">No registered members yet</td></tr>';
+                } else {
+                    userTable.innerHTML = users.map(user => {
+                        const date = new String(user.registrationDate).split('T')[0];
+                        return `
+                            <tr>
+                                <td><strong>${user.name}</strong></td>
+                                <td>${user.primaryNo}</td>
+                                <td style="font-size: 0.8rem; max-width: 150px; overflow: hidden; text-overflow: ellipsis;" title="${user.address}">${user.address}</td>
+                                <td><img src="${user.signature}" style="height:30px; border-radius:4px; border:1px solid var(--border)"></td>
+                                <td>${date}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+
+                // Update Leads Table
+                const leadTable = document.getElementById('leadTableBody');
+                if (leads.length === 0) {
+                    leadTable.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:30px;">No WhatsApp enquiries yet</td></tr>';
+                } else {
+                    leadTable.innerHTML = leads.map(lead => {
+                        const time = new String(lead.registrationDate).split('T')[1].substring(0, 5);
+                        return `
+                            <tr>
+                                <td><strong>${lead.name}</strong></td>
+                                <td>${lead.email}</td>
+                                <td><a href="https://wa.me/${lead.phone}" target="_blank" style="color:#25D366; text-decoration:none"><i class="fa-brands fa-whatsapp"></i> ${lead.phone}</a></td>
+                                <td style="color: var(--muted)">Today ${time}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+
+            } catch (err) {
+                console.error("Dashboard fetch error:", err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchData);
+    </script>
 </body>
 
 </html>

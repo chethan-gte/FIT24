@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT24 - Admin Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Bebas+Neue&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/index.css">
+    <style>
+        :root {
+            --red: #e8251a;
+            --black: #09090b;
+            --gray: #121214;
+            --white: #ffffff;
+            --muted: rgba(255, 255, 255, 0.5);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .reg-container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--gray);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .reg-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .reg-header h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .reg-header p {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            color: #fff;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--red);
+            background: rgba(232, 37, 26, 0.05);
+        }
+
+        /* Signature Pad */
+        .signature-wrapper {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            position: relative;
+            margin-top: 8px;
+        }
+
+        canvas#signaturePad {
+            width: 100%;
+            height: 200px;
+            cursor: crosshair;
+            display: block;
+        }
+
+        .sig-actions {
+            display: flex;
+            justify-content: flex-end;
+            padding: 8px;
+            border-top: 1px solid var(--border);
+        }
+
+        .sig-clear {
+            background: transparent;
+            border: none;
+            color: var(--red);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .submit-btn {
+            grid-column: span 2;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 12px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(232, 37, 26, 0.3);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+            .submit-btn {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="reg-container">
+        <div class="reg-header">
+            <h1>MEMBERSHIP <span style="color:var(--red)">REGISTRATION</span></h1>
+            <p>Welcome to FIT24 - Please fill out the form below</p>
+        </div>
+
+        <form id="adminRegForm" class="form-grid">
+            <div class="form-group full-width">
+                <label>Full Name</label>
+                <input type="text" id="fullName" required placeholder="Enter full name">
+            </div>
+
+            <div class="form-group full-width">
+                <label>Residential Address</label>
+                <textarea id="address" rows="3" required placeholder="Enter primary address"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Primary Number</label>
+                <input type="tel" id="primaryNo" required placeholder="+91 ...">
+            </div>
+
+            <div class="form-group">
+                <label>Secondary Number</label>
+                <input type="tel" id="secondaryNo" placeholder="Alternative contact">
+            </div>
+
+            <div class="form-group">
+                <label>Email ID</label>
+                <input type="email" id="email" required placeholder="email@example.com">
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" id="dob" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Live Signature</label>
+                <div class="signature-wrapper">
+                    <canvas id="signaturePad"></canvas>
+                    <div class="sig-actions">
+                        <button type="button" class="sig-clear" onclick="clearSignature()">Clear Signature</button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Register User</button>
+        </form>
+    </div>
+
+    <script>
+        // Signature Logic
+        const canvas = document.getElementById('signaturePad');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+
+        function resizeCanvas() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            canvas.width = canvas.offsetWidth * ratio;
+            canvas.height = canvas.offsetHeight * ratio;
+            ctx.scale(ratio, ratio);
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            if (e.touches) {
+                return {
+                    x: e.touches[0].clientX - rect.left,
+                    y: e.touches[0].clientY - rect.top
+                };
+            }
+            return {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+        }
+
+        function start(e) {
+            isDrawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            e.preventDefault();
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            e.preventDefault();
+        }
+
+        function stop() {
+            isDrawing = false;
+        }
+
+        canvas.addEventListener('mousedown', start);
+        canvas.addEventListener('mousemove', draw);
+        window.addEventListener('mouseup', stop);
+
+        canvas.addEventListener('touchstart', start);
+        canvas.addEventListener('touchmove', draw);
+        window.addEventListener('touchend', stop);
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Form Submission
+        document.getElementById('adminRegForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.textContent = 'Processing...';
+            submitBtn.disabled = true;
+
+            const userData = {
+                name: document.getElementById('fullName').value,
+                address: document.getElementById('address').value,
+                primaryNo: document.getElementById('primaryNo').value,
+                secondaryNo: document.getElementById('secondaryNo').value,
+                email: document.getElementById('email').value,
+                dob: document.getElementById('dob').value,
+                signature: canvas.toDataURL('image/png')
+            };
+
+            try {
+                const response = await fetch('/api/admin/register-user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+
+                if (response.ok) {
+                    alert('Registration submitted successfully!');
+                    location.reload(); // Stay on page but clear for next user
+                } else {
+                    alert('Registration failed. Please try again.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('An error occurred.');
+            } finally {
+                submitBtn.textContent = 'Register User';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>
