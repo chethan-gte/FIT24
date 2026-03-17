@@ -4,62 +4,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FIT24 - Admin Registration</title>
+    <title>FIT24 - Membership Registration</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Bebas+Neue&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="/css/index.css">
     <style>
         :root {
             --red: #e8251a;
             --black: #09090b;
-            --gray: #121214;
             --white: #ffffff;
-            --muted: rgba(255, 255, 255, 0.5);
+            --muted: rgba(255, 255, 255, 0.4);
             --border: rgba(255, 255, 255, 0.1);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-active: rgba(232, 37, 26, 0.05);
         }
 
         body {
-            background: #000;
+            background: radial-gradient(circle at top right, #1a0505, #000);
             color: #fff;
             font-family: 'Outfit', sans-serif;
             margin: 0;
             padding: 40px 20px;
+            min-height: 100vh;
             display: flex;
+            align-items: center;
             justify-content: center;
         }
 
         .reg-container {
             width: 100%;
-            max-width: 800px;
-            background: var(--gray);
+            max-width: 700px;
+            background: rgba(18, 18, 20, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 48px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-radius: 32px;
+            padding: 50px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reg-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 180deg at 50% 50%, transparent 0deg, var(--red) 360deg);
+            opacity: 0.03;
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .logo-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-box img {
+            height: 60px;
+            filter: drop-shadow(0 0 10px rgba(232, 37, 26, 0.2));
         }
 
         .reg-header {
-            margin-bottom: 40px;
             text-align: center;
+            margin-bottom: 40px;
         }
 
         .reg-header h1 {
             font-family: 'Bebas Neue', sans-serif;
-            font-size: 3rem;
+            font-size: 2.8rem;
             letter-spacing: 2px;
             margin: 0;
+            line-height: 1;
         }
 
         .reg-header p {
             color: var(--muted);
-            margin-top: 8px;
+            margin-top: 10px;
+            font-size: 0.95rem;
+            font-weight: 300;
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 24px;
+            gap: 20px;
         }
 
         .full-width {
@@ -73,43 +115,51 @@
         }
 
         .form-group label {
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             font-weight: 600;
             color: var(--white);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            padding-left: 4px;
         }
 
         .form-group input,
         .form-group textarea {
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--glass);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px;
+            border-radius: 14px;
+            padding: 14px 18px;
             color: #fff;
             font-family: inherit;
+            font-size: 0.95rem;
             outline: none;
-            transition: all 0.3s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .form-group input:focus,
         .form-group textarea:focus {
             border-color: var(--red);
-            background: rgba(232, 37, 26, 0.05);
+            background: var(--glass-active);
+            box-shadow: 0 0 20px rgba(232, 37, 26, 0.1);
+            transform: translateY(-2px);
         }
 
-        /* Signature Pad */
+        .signature-area {
+            margin-top: 10px;
+        }
+
         .signature-wrapper {
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(0, 0, 0, 0.3);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 16px;
             position: relative;
-            margin-top: 8px;
+            overflow: hidden;
         }
 
         canvas#signaturePad {
             width: 100%;
-            height: 200px;
+            height: 160px;
             cursor: crosshair;
             display: block;
         }
@@ -117,7 +167,8 @@
         .sig-actions {
             display: flex;
             justify-content: flex-end;
-            padding: 8px;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.02);
             border-top: 1px solid var(--border);
         }
 
@@ -125,10 +176,16 @@
             background: transparent;
             border: none;
             color: var(--red);
-            font-size: 0.8rem;
-            font-weight: 600;
+            font-size: 0.75rem;
+            font-weight: 700;
             cursor: pointer;
             text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: opacity 0.2s;
+        }
+
+        .sig-clear:hover {
+            opacity: 0.7;
         }
 
         .submit-btn {
@@ -136,36 +193,53 @@
             background: var(--red);
             color: #fff;
             border: none;
-            padding: 20px;
-            border-radius: 12px;
+            padding: 18px;
+            border-radius: 14px;
             font-size: 1.1rem;
             font-weight: 700;
+            font-family: 'Bebas Neue', sans-serif;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             cursor: pointer;
-            transition: all 0.3s;
-            margin-top: 12px;
+            transition: all 0.4s;
+            margin-top: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
         }
 
         .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(232, 37, 26, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(232, 37, 26, 0.4);
         }
 
-        .back-link {
-            display: inline-block;
-            margin-bottom: 24px;
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.2s;
+        .submit-btn:hover::after {
+            left: 100%;
         }
 
-        .back-link:hover {
-            color: var(--white);
+        .submit-btn:disabled {
+            background: #444;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 600px) {
+            .reg-container {
+                padding: 30px 20px;
+                border-radius: 24px;
+            }
+
             .form-grid {
                 grid-template-columns: 1fr;
             }
@@ -174,9 +248,16 @@
                 grid-column: span 1;
             }
 
-            .submit-btn {
-                grid-column: span 1;
+            .reg-header h1 {
+                font-size: 2.2rem;
             }
+        }
+
+        /* Date input appearance fix */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            opacity: 0.5;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -184,35 +265,39 @@
 <body>
 
     <div class="reg-container">
+        <div class="logo-box">
+            <img src="/img/logo.png" alt="FIT24 Logo">
+        </div>
+
         <div class="reg-header">
-            <h1>MEMBERSHIP <span style="color:var(--red)">REGISTRATION</span></h1>
-            <p>Welcome to FIT24 - Please fill out the form below</p>
+            <h1>MEMBERSHIP <span style="color:var(--red)">ENROLLMENT</span></h1>
+            <p>Join the elite fitness community</p>
         </div>
 
         <form id="adminRegForm" class="form-grid">
             <div class="form-group full-width">
                 <label>Full Name</label>
-                <input type="text" id="fullName" required placeholder="Enter full name">
+                <input type="text" id="fullName" required placeholder="Ex: John Doe">
             </div>
 
             <div class="form-group full-width">
                 <label>Residential Address</label>
-                <textarea id="address" rows="3" required placeholder="Enter primary address"></textarea>
+                <textarea id="address" rows="2" required placeholder="Complete address..."></textarea>
             </div>
 
             <div class="form-group">
-                <label>Primary Number</label>
+                <label>Primary Contact</label>
                 <input type="tel" id="primaryNo" required placeholder="+91 ...">
             </div>
 
             <div class="form-group">
-                <label>Secondary Number</label>
-                <input type="tel" id="secondaryNo" placeholder="Alternative contact">
+                <label>Emergency Contact</label>
+                <input type="tel" id="secondaryNo" placeholder="Alternative number">
             </div>
 
             <div class="form-group">
-                <label>Email ID</label>
-                <input type="email" id="email" required placeholder="email@example.com">
+                <label>Email Address</label>
+                <input type="email" id="email" required placeholder="name@email.com">
             </div>
 
             <div class="form-group">
@@ -220,22 +305,22 @@
                 <input type="date" id="dob" required>
             </div>
 
-            <div class="form-group full-width">
-                <label>Live Signature</label>
+            <div class="form-group full-width signature-area">
+                <label>Authorization Signature</label>
                 <div class="signature-wrapper">
                     <canvas id="signaturePad"></canvas>
                     <div class="sig-actions">
-                        <button type="button" class="sig-clear" onclick="clearSignature()">Clear Signature</button>
+                        <button type="button" class="sig-clear" onclick="clearSignature()">Clear Canvas</button>
                     </div>
                 </div>
             </div>
 
-            <button type="submit" class="submit-btn" id="submitBtn">Register User</button>
+            <button type="submit" class="submit-btn" id="submitBtn">Complete Registration</button>
         </form>
     </div>
 
     <script>
-        // Signature Logic
+        // Signature Pad Logic
         const canvas = document.getElementById('signaturePad');
         const ctx = canvas.getContext('2d');
         let isDrawing = false;
@@ -245,9 +330,12 @@
             canvas.width = canvas.offsetWidth * ratio;
             canvas.height = canvas.offsetHeight * ratio;
             ctx.scale(ratio, ratio);
+
+            // Re-apply styles after scale
             ctx.strokeStyle = '#fff';
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2.5;
             ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
         }
 
         window.addEventListener('resize', resizeCanvas);
@@ -255,15 +343,11 @@
 
         function getPos(e) {
             const rect = canvas.getBoundingClientRect();
-            if (e.touches) {
-                return {
-                    x: e.touches[0].clientX - rect.left,
-                    y: e.touches[0].clientY - rect.top
-                };
-            }
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
             return {
-                x: e.clientX - rect.left,
-                y: e.clientY - rect.top
+                x: clientX - rect.left,
+                y: clientY - rect.top
             };
         }
 
@@ -272,7 +356,7 @@
             const pos = getPos(e);
             ctx.beginPath();
             ctx.moveTo(pos.x, pos.y);
-            e.preventDefault();
+            if (e.cancelable) e.preventDefault();
         }
 
         function draw(e) {
@@ -280,7 +364,7 @@
             const pos = getPos(e);
             ctx.lineTo(pos.x, pos.y);
             ctx.stroke();
-            e.preventDefault();
+            if (e.cancelable) e.preventDefault();
         }
 
         function stop() {
@@ -291,20 +375,30 @@
         canvas.addEventListener('mousemove', draw);
         window.addEventListener('mouseup', stop);
 
-        canvas.addEventListener('touchstart', start);
-        canvas.addEventListener('touchmove', draw);
+        canvas.addEventListener('touchstart', start, { passive: false });
+        canvas.addEventListener('touchmove', draw, { passive: false });
         window.addEventListener('touchend', stop);
 
         function clearSignature() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
 
-        // Form Submission
+        // Submission Logic
         document.getElementById('adminRegForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const submitBtn = document.getElementById('submitBtn');
-            submitBtn.textContent = 'Processing...';
-            submitBtn.disabled = true;
+
+            // Check if signature is empty (basic check)
+            const blank = document.createElement('canvas');
+            blank.width = canvas.width;
+            blank.height = canvas.height;
+            if (canvas.toDataURL() === blank.toDataURL()) {
+                alert('Please provide a signature for authorization.');
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.textContent = 'Enrolling...';
+            btn.disabled = true;
 
             const userData = {
                 name: document.getElementById('fullName').value,
@@ -324,17 +418,17 @@
                 });
 
                 if (response.ok) {
-                    alert('Registration submitted successfully!');
-                    location.reload(); // Stay on page but clear for next user
+                    alert('Registration Successful! Welcome to the team.');
+                    location.reload();
                 } else {
-                    alert('Registration failed. Please try again.');
+                    alert('Submission failed. Please check your connection.');
                 }
             } catch (err) {
                 console.error(err);
-                alert('An error occurred.');
+                alert('A network error occurred.');
             } finally {
-                submitBtn.textContent = 'Register User';
-                submitBtn.disabled = false;
+                btn.textContent = 'Complete Registration';
+                btn.disabled = false;
             }
         });
     </script>

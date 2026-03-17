@@ -51,6 +51,11 @@ public class MainController {
         return "admin-register";
     }
 
+    @GetMapping("/bmi-calculator")
+    public String bmiCalculator() {
+        return "bmi-calculator";
+    }
+
     @PostMapping("/api/admin/register-user")
     @ResponseBody
     public String registerUser(@RequestBody User user) {
@@ -81,9 +86,9 @@ public class MainController {
     @ResponseBody
     public Map<String, Object> getAnalytics() {
         Map<String, Object> stats = new HashMap<>();
-        stats.put("totalVisits", pageVisitRepository.count());
+        stats.put("totalVisits", pageVisitRepository.countHomeVisits());
         stats.put("uniqueVisitors", pageVisitRepository.countUniqueVisitors());
-        stats.put("recentVisits", pageVisitRepository.findTop10ByOrderByVisitTimeDesc());
+        stats.put("recentVisits", pageVisitRepository.findTop10RecentHomeVisits());
         return stats;
     }
 

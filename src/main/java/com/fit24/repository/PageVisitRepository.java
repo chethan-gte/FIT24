@@ -9,8 +9,12 @@ import java.util.List;
 @Repository
 public interface PageVisitRepository extends JpaRepository<PageVisit, Long> {
 
-    @Query("SELECT COUNT(DISTINCT p.ipAddress) FROM PageVisit p")
+    @Query("SELECT COUNT(DISTINCT p.ipAddress) FROM PageVisit p WHERE p.pageUrl = '/'")
     long countUniqueVisitors();
 
-    List<PageVisit> findTop10ByOrderByVisitTimeDesc();
+    @Query("SELECT COUNT(p) FROM PageVisit p WHERE p.pageUrl = '/'")
+    long countHomeVisits();
+
+    @Query("SELECT p FROM PageVisit p WHERE p.pageUrl = '/' ORDER BY p.visitTime DESC")
+    List<PageVisit> findTop10RecentHomeVisits();
 }

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator - FIT24</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Bebas+Neue&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .bmi-page-hero {
+            padding: 160px 60px 40px;
+            background: linear-gradient(to bottom, #111, var(--black));
+            text-align: center;
+        }
+
+        .bmi-section {
+            padding-top: 40px !important;
+            padding-bottom: 20px !important;
+        }
+
+        .pricing-header-compact {
+            padding: 40px 60px 0 !important;
+        }
+
+        .footer-compact {
+            padding-top: 20px !important;
+        }
+
+        .recommended-plan {
+            border: 2px solid var(--red) !important;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(232, 37, 26, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="scrolled">
+        <a th:href="@{/}" class="logo"><img th:src="@{/img/logo.png}" alt="FIT24 Logo"
+                style="height: 70px; width: auto;"></a>
+        <ul class="nav-links">
+            <li><a th:href="@{/#about}">About</a></li>
+            <li><a th:href="@{/#classes}">Classes</a></li>
+            <li><a th:href="@{/#trainers}">Trainers</a></li>
+            <li><a th:href="@{/#pricing}">Pricing</a></li>
+            <li><a th:href="@{/bmi-calculator}" class="active">BMI Calculator</a></li>
+        </ul>
+    </nav>
+
+    <section class="bmi-page-hero">
+        <div class="section-label reveal">Fitness Tools</div>
+        <h2 class="section-title reveal">TRACK YOUR<br /><span style="color: var(--red);">PROGRESS</span></h2>
+        <p class="reveal" style="max-width: 600px; margin: 24px auto; color: var(--muted);">Use our advanced BMI
+            calculator to understand your body composition and get personalized fitness package recommendations.</p>
+    </section>
+
+    <!-- BMI CALCULATOR SECTION -->
+    <section id="bmi" class="bmi-section" style="background: var(--black);">
+        <div class="container">
+            <div class="bmi-header-group">
+                <div class="bmi-icon-badge">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>BMI</span>
+                </div>
+                <h2 class="bmi-title">BMI Calculator</h2>
+            </div>
+
+            <div class="bmi-card-wrapper">
+                <div class="bmi-form-side">
+                    <form id="bmiFormStatic">
+                        <div class="field-group">
+                            <label class="field-label">Gender</label>
+                            <div class="gender-selector">
+                                <button type="button" class="gender-btn active" id="genderMale">
+                                    <i class="fa-solid fa-mars"></i> Male
+                                </button>
+                                <button type="button" class="gender-btn" id="genderFemale">
+                                    <i class="fa-solid fa-venus"></i> Female
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">Age</label>
+                            <div class="input-box">
+                                <input type="number" id="bmiAge" value="30">
+                                <span class="box-unit">years</span>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label" id="heightLabel">Height</label>
+                                <div id="heightInputArea">
+                                    <div class="input-box combined">
+                                        <input class="small-in" id="heightFt" value="5">
+                                        <span class="inner-unit toggle-unit" id="heightUnitSelect" data-value="imperial"
+                                            style="cursor: pointer; user-select: none;">ft</span>
+                                        <input class="small-in" id="heightIn" value="11.65">
+                                        <span class="inner-unit" id="heightInLabel" style="display:inline;">in</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Weight</label>
+                                <div class="input-box">
+                                    <input id="bmiWeightStatic" value="176.4">
+                                    <span class="box-unit toggle-unit" id="weightUnitSelect" data-value="imperial"
+                                        style="cursor: pointer; user-select: none;">pounds</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bmi-form-footer" style="justify-content: flex-end;">
+                            <button type="submit" class="action-calculate">Calculate</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bmi-result-side">
+                    <div class="result-tag">BODY MASS INDEX</div>
+                    <div class="result-main">
+                        <div class="meter-scale-labels">
+                            <span>Underweight</span>
+                            <span>Normal</span>
+                            <span>Overweight</span>
+                            <span>Obesity</span>
+                        </div>
+                        <div class="meter-line-container">
+                            <div class="scale-pointer" id="scalePointer" style="left: 48.5%"></div>
+                        </div>
+
+                        <table class="analysis-table">
+                            <tbody>
+                                <tr>
+                                    <td>Body Mass Index (BMI)</td>
+                                    <td><strong id="outBmi">24.2 kg/m²</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>BMI Category</td>
+                                    <td id="outCategory">Healthy weight</td>
+                                </tr>
+                                <tr>
+                                    <td>Healthy BMI range</td>
+                                    <td id="outRange">18.5 kg/m² - 25 kg/m²</td>
+                                </tr>
+                                <tr>
+                                    <td>Healthy weight for the height</td>
+                                    <td id="outHealthyWeight">135.1 lbs - 182.6 lbs</td>
+                                </tr>
+                                <tr>
+                                    <td>Gain to reach a BMI of 18.5 kg/m²</td>
+                                    <td id="outGain">-</td>
+                                </tr>
+                                <tr>
+                                    <td>Lose to reach a BMI of 25 kg/m²</td>
+                                    <td id="outLose">-</td>
+                                </tr>
+                                <tr>
+                                    <td>Ponderal Index</td>
+                                    <td id="outPonderal">13.27 kg/m³</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="pricing"
+        style="background: var(--black); border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="pricing-header-compact">
+            <div class="section-label reveal">Recommended Memberships</div>
+            <h2 class="section-title reveal">SELECT YOUR<br /><span style="color: var(--red);">PLAN</span></h2>
+        </div>
+        <div style="padding: 0 60px 20px;">
+            <div class="pricing-grid reveal">
+                <div class="plan-card" id="package-1">
+                    <div class="plan-label">1 month</div>
+                    <ul class="plan-features">
+                        <li>Gym Floor Access</li>
+                        <li>FIT24 App Access</li>
+                        <li>24/7 Gym Entry</li>
+                    </ul>
+                    <button class="btn-plan" onclick="openChatWithPlan('1 Month')">Get Started</button>
+                </div>
+                <div class="plan-card" id="package-3">
+                    <div class="plan-label">3 Months</div>
+                    <ul class="plan-features">
+                        <li>Gym Floor Access</li>
+                        <li>FIT24 App Access</li>
+                        <li>24/7 Gym Entry</li>
+                    </ul>
+                    <button class="btn-plan" onclick="openChatWithPlan('3 Months')">Get Started</button>
+                </div>
+                <div class="plan-card" id="package-6">
+                    <div class="plan-label">6 Months</div>
+                    <ul class="plan-features">
+                        <li>Unlimited Group Classes</li>
+                        <li>Nutrition Consultation</li>
+                        <li>Guest Pass (2/month)</li>
+                    </ul>
+                    <button class="btn-plan" onclick="openChatWithPlan('6 Months')">Get Started</button>
+                </div>
+                <div class="plan-card" id="package-12">
+                    <div class="plan-label">12 Months</div>
+                    <ul class="plan-features">
+                        <li>4 PT Sessions/Month</li>
+                        <li>Custom Training Plan</li>
+                        <li>Unlimited Guest Passes</li>
+                    </ul>
+                    <button class="btn-plan" onclick="openChatWithPlan('1 Year')">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-compact">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a th:href="@{/}" class="logo"><img th:src="@{/img/logo.png}" alt="FIT24 Logo"
+                        style="height: 70px; width: auto;"></a>
+                <p>Elite fitness for everyone. No limits, no excuses.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 FIT24. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Form -->
+    <div id="chatWindow"
+        style="position: fixed; bottom: 100px; right: 30px; width: 360px; background-color: #ffffff; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); z-index: 9999; border: 1px solid #eee; height: auto; padding: 25px; display: none; flex-direction: column; gap: 10px; color: #333; transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);">
+        <h3 style="margin: 0 0 10px 0; font-size: 1.2rem; color: #25D366;">WhatsApp Enquiry</h3>
+        <form id="whatsappForm" style="display: flex; flex-direction: column; gap: 15px;">
+            <input type="text" id="waName" required placeholder="Full Name"
+                style="padding: 12px; border-radius: 8px; border: 1px solid #ddd;">
+            <input type="email" id="waEmail" required placeholder="Email Address"
+                style="padding: 12px; border-radius: 8px; border: 1px solid #ddd;">
+            <input type="tel" id="waPhone" required placeholder="Contact Number"
+                style="padding: 12px; border-radius: 8px; border: 1px solid #ddd;">
+            <button type="submit"
+                style="background-color: #25D366; color: #fff; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold;">Submit
+                & Chat</button>
+        </form>
+    </div>
+
+    <!-- Chatbot Button -->
+    <button id="chatToggle" onclick="toggleChat()"
+        style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; background-color: #25D366; color: #fff; border: none; cursor: pointer; z-index: 9999;">
+        <i class="fa-brands fa-whatsapp" style="font-size: 32px;" id="chatIcon"></i>
+    </button>
+
+    <script th:src="@{/js/main.js}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let currentGender = 'male';
+            const heightUnitSelect = document.getElementById('heightUnitSelect');
+            const weightUnitSelect = document.getElementById('weightUnitSelect');
+            const heightInputArea = document.getElementById('heightInputArea');
+            const weightInput = document.getElementById('bmiWeightStatic');
+
+            function updateHeightUI() {
+                const unit = heightUnitSelect.getAttribute('data-value');
+                if (unit === 'metric') {
+                    heightInputArea.innerHTML = `
+                        <div class="input-box combined">
+                            <input class="small-in" id="heightCm" value="175" style="width: 100%;">
+                            <span class="inner-unit toggle-unit" id="heightUnitSelectReplaced" data-value="metric" style="cursor: pointer;">cm</span>
+                        </div>
+                    `;
+                } else {
+                    heightInputArea.innerHTML = `
+                        <div class="input-box combined">
+                            <input class="small-in" id="heightFt" value="5">
+                            <span class="inner-unit" id="heightUnitSelectReplaced" data-value="imperial">ft</span>
+                            <input class="small-in" id="heightIn" value="11.65">
+                            <span class="inner-unit">in</span>
+                        </div>
+                    `;
+                }
+            }
+
+            heightUnitSelect.addEventListener('click', function () {
+                const current = this.getAttribute('data-value');
+                const next = current === 'imperial' ? 'metric' : 'imperial';
+                this.setAttribute('data-value', next);
+                this.innerText = next === 'imperial' ? 'ft' : 'cm';
+                updateHeightUI();
+            });
+
+            weightUnitSelect.addEventListener('click', function () {
+                const current = this.getAttribute('data-value');
+                const next = current === 'imperial' ? 'metric' : 'imperial';
+                this.setAttribute('data-value', next);
+                if (next === 'metric') {
+                    weightInput.value = (parseFloat(weightInput.value) * 0.453592).toFixed(1);
+                    this.innerText = 'kg';
+                } else {
+                    weightInput.value = (parseFloat(weightInput.value) / 0.453592).toFixed(1);
+                    this.innerText = 'pounds';
+                }
+            });
+
+            const bmiForm = document.getElementById('bmiFormStatic');
+            bmiForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                let hMeters, wKgs;
+                const hUnit = heightUnitSelect.getAttribute('data-value');
+                const wUnit = weightUnitSelect.getAttribute('data-value');
+
+                if (hUnit === 'metric') {
+                    hMeters = parseFloat(document.getElementById('heightCm').value) / 100;
+                } else {
+                    hMeters = ((parseFloat(document.getElementById('heightFt').value) * 12) + parseFloat(document.getElementById('heightIn').value)) * 0.0254;
+                }
+
+                wKgs = wUnit === 'metric' ? parseFloat(weightInput.value) : parseFloat(weightInput.value) * 0.453592;
+
+                if (hMeters > 0 && wKgs > 0) {
+                    const bmi = (wKgs / (hMeters * hMeters)).toFixed(1);
+                    let category = '';
+                    if (bmi < 18.5) category = 'Underweight';
+                    else if (bmi < 25) category = 'Healthy weight';
+                    else if (bmi < 30) category = 'Overweight';
+                    else category = 'Obesity';
+
+                    document.getElementById('outBmi').innerText = bmi + ' kg/m²';
+                    document.getElementById('outCategory').innerText = category;
+
+                    const percent = Math.min(Math.max((bmi - 15) * (100 / 25), 0), 100);
+                    document.getElementById('scalePointer').style.left = percent + '%';
+
+                    // Recommend Package
+                    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('recommended-plan'));
+                    let pkg = 'package-3';
+                    if (bmi > 30) pkg = 'package-12';
+                    else if (bmi > 25) pkg = 'package-6';
+                    document.getElementById(pkg).classList.add('recommended-plan');
+                    document.getElementById(pkg).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+
+        function toggleChat() {
+            const win = document.getElementById('chatWindow');
+            win.style.display = win.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        function openChatWithPlan(plan) {
+            toggleChat();
+            // In a real app we'd pre-fill the message
+        }
+    </script>
+</body>
+
+</html>

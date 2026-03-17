@@ -257,7 +257,7 @@
   function bindGalleryNavButtons() {
     function goPrev() { scrollArena(-1); }
     function goNext() { scrollArena(1); }
-    [ 'galleryPrev', 'galleryNext', 'galleryPrevBottom', 'galleryNextBottom' ].forEach(function (id) {
+    ['galleryPrev', 'galleryNext', 'galleryPrevBottom', 'galleryNextBottom'].forEach(function (id) {
       var btn = document.getElementById(id);
       if (btn) {
         btn.addEventListener('click', function (e) { e.preventDefault(); (id.indexOf('Prev') >= 0 ? goPrev : goNext)(); });
@@ -311,10 +311,61 @@
     startAuto();
   }
 
+  function initTrainersCarousel() {
+    var track = document.getElementById('trainersCarousel');
+    var prevBtn = document.getElementById('trainersPrev');
+    var nextBtn = document.getElementById('trainersNext');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    var cards = track.querySelectorAll('.trainer-card');
+    var gap = 30;
+    var autoTimer = null;
+    var paused = false;
+    var AUTO_INTERVAL = 6000;
+
+    function getScrollAmount() {
+      var first = cards[0];
+      return first ? first.offsetWidth + gap : 350;
+    }
+
+    function scrollBy(dir) {
+      var amount = getScrollAmount() * dir;
+      track.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    function autoAdvance() {
+      if (paused) return;
+      var max = track.scrollWidth - track.clientWidth;
+      if (max <= 0) return;
+      var next = track.scrollLeft + getScrollAmount();
+      if (next >= max - 10) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else scrollBy(1);
+    }
+
+    function startAuto() {
+      if (autoTimer) clearInterval(autoTimer);
+      autoTimer = setInterval(autoAdvance, AUTO_INTERVAL);
+    }
+
+    function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+
+    var wrapper = track.closest('.trainers-carousel-wrapper');
+    if (wrapper) {
+      wrapper.addEventListener('mouseenter', function () { paused = true; stopAuto(); });
+      wrapper.addEventListener('mouseleave', function () { paused = false; startAuto(); });
+    }
+
+    prevBtn.addEventListener('click', function () { scrollBy(-1); startAuto(); });
+    nextBtn.addEventListener('click', function () { scrollBy(1); startAuto(); });
+
+    startAuto();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     bindGalleryNavButtons();
     loadGallery();
     initTestimonialCarousel();
+    initTrainersCarousel();
   });
 
   var navbar = document.getElementById('navbar');

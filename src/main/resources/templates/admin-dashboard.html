@@ -103,6 +103,14 @@
             border: 1px solid var(--border);
             border-radius: 20px;
             padding: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.2);
         }
 
         .stat-value {
@@ -197,19 +205,23 @@
         </div>
 
         <div class="stats-grid">
-            <div class="stat-card">
+            <div class="stat-card"
+                onclick="document.querySelector('#registrationsSection').scrollIntoView({behavior: 'smooth'})">
                 <div class="stat-value" id="totalMembers">0</div>
                 <div class="stat-label">Registered Members</div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card"
+                onclick="document.querySelector('#leadsSection').scrollIntoView({behavior: 'smooth'})">
                 <div class="stat-value" id="totalLeads">0</div>
                 <div class="stat-label">Total Leads (Chat)</div>
             </div>
-            <div class="stat-card" style="border-left: 3px solid #3b82f6;">
+            <div class="stat-card" style="border-left: 3px solid #3b82f6;"
+                onclick="document.querySelector('#analyticsSection').scrollIntoView({behavior: 'smooth'})">
                 <div class="stat-value" id="totalVisits">0</div>
                 <div class="stat-label">Total Website Visits</div>
             </div>
-            <div class="stat-card" style="border-left: 3px solid #8b5cf6;">
+            <div class="stat-card" style="border-left: 3px solid #8b5cf6;"
+                onclick="document.querySelector('#analyticsSection').scrollIntoView({behavior: 'smooth'})">
                 <div class="stat-value" id="uniqueVisitors">0</div>
                 <div class="stat-label">Unique Visitors</div>
             </div>
