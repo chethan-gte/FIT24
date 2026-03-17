@@ -4,46 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT24 | Elite Fitness - JP Nagar</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Bebas+Neue&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="/css/index.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS (use /bootstrap/css/bootstrap.min.css for local) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
 <body>
 
-    <!-- NAVBARR -->
-    <nav id="navbar">
-        <a href="#" class="logo"><img src="/img/logo.png" alt="FIT24 Logo" style="height: 70px; width: auto;"></a>
-
-        <!-- HAMBURGER -->
-        <button class="nav-menu-toggle" id="menuToggle">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#classes">Fitness</a></li>
-            <li><a href="#facilities">Facilities</a></li>
-            <li><a href="#schedule">Schedule</a></li>
-            <li><a href="#trainers">Trainers</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="bmi-calculator.html">BMI Calculator</a></li>
-            <li><a href="#contact">Contact Us</a></li>
-        </ul>
-
-        <div id="authActions" class="nav-actions">
-            <!-- Auth actions will be injected here -->
-        </div>
-        <div id="userProfile">
-            <span id="userNameDisplay">John Doe</span>
-            <button onclick="alert('Logout clicked')">Logout</button>
+    <!-- Bootstrap responsive navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-fit24" id="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><img src="/img/logo.png" alt="FIT24 Logo"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav" role="navigation" aria-label="Main navigation">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center" role="list">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#classes">Fitness</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#trainers">Trainers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bmi-calculator.html">BMI Calculator</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+                </ul>
+                <div id="authActions" class="ms-lg-3">
+                    <!-- Auth actions will be injected here -->
+                </div>
+                <div id="userProfile" class="ms-lg-3">
+                    <span id="userNameDisplay">John Doe</span>
+                    <button type="button" class="btn btn-link p-0 text-decoration-none" onclick="alert('Logout clicked')">Logout</button>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -119,21 +117,27 @@
         </div>
     </div>
 
-    <!-- HERO -->
+    <!-- HERO (Bootstrap grid + responsive) -->
     <section class="hero">
-        <div class="hero-bg"></div>
-        <div class="ticker">FIT24</div>
-        <div class="hero-content">
-            <h1 class="hero-title">
-                TRAIN<br />
-                <span class="outline">WITHOUT</span><br />
-                <span class="red">LIMITS</span>
-            </h1>
-            <p class="hero-sub">Elite fitness facility built for those who refuse to settle. World-class equipment,
-                expert coaching, zero excuses.</p>
-            <div class="hero-actions">
-                <a href="#pricing" class="btn-primary">Start Free Trial</a>
-                <a href="#classes" class="btn-ghost">Explore Classes &rarr;</a>
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="ticker" aria-hidden="true">FIT24</div>
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="row">
+                <div class="col-12 col-lg-10 col-xl-8">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            TRAIN<br />
+                            <span class="outline">WITHOUT</span><br />
+                            <span class="red">LIMITS</span>
+                        </h1>
+                        <p class="hero-sub">Elite fitness facility built for those who refuse to settle. World-class equipment,
+                            expert coaching, zero excuses.</p>
+                        <div class="hero-actions">
+                            <a href="#pricing" class="btn-primary">Start Free Trial</a>
+                            <a href="#classes" class="btn-ghost">Explore Classes &rarr;</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="hero-stats">
@@ -284,11 +288,11 @@
 
     <!-- PRICING -->
     <section id="pricing" class="pricing">
-        <div style="padding: 80px 60px 0;">
+        <div class="pricing-header">
             <div class="section-label reveal">Membership Plans</div>
             <h2 class="section-title reveal">INVEST IN<br /><span style="color: var(--red);">YOURSELF</span></h2>
         </div>
-        <div style="padding: 0 60px 80px;">
+        <div class="pricing-body">
             <div class="pricing-grid reveal">
                 <div class="plan-card" id="package-1">
                     <div class="plan-label">1 Month</div>
@@ -380,10 +384,9 @@
 
             <div class="trainers-grid reveal">
                 <div class="trainer-card">
-                    <div class="trainer-img" style="background-image: url('/img/trainer2.jpg');">
-                        <div class="trainer-exp-badge">10+ YEARS EXP</div>
-                    </div>
+                    <div class="trainer-img" style="background-image: url('/img/trainer2.jpg');"></div>
                     <div class="trainer-info">
+                        <div class="trainer-exp-badge">10+ YEARS EXP</div>
                         <h3 class="trainer-name">Rahul Sharma</h3>
                         <span class="trainer-spec">Bodybuilding &amp; Weight Loss</span>
                         <ul class="trainer-certs">
@@ -395,10 +398,9 @@
                 </div>
 
                 <div class="trainer-card">
-                    <div class="trainer-img" style="background-image: url('/img/trainer 1.jpg');">
-                        <div class="trainer-exp-badge">7 YEARS EXP</div>
-                    </div>
+                    <div class="trainer-img" style="background-image: url('/img/trainer 1.jpg');"></div>
                     <div class="trainer-info">
+                        <div class="trainer-exp-badge">7 YEARS EXP</div>
                         <h3 class="trainer-name">Priya Desai</h3>
                         <span class="trainer-spec">Yoga &amp; Functional Mobility</span>
                         <ul class="trainer-certs">
@@ -410,10 +412,9 @@
                 </div>
 
                 <div class="trainer-card">
-                    <div class="trainer-img" style="background-image: url('/img/trainer3.jpg');">
-                        <div class="trainer-exp-badge">12 YEARS EXP</div>
-                    </div>
+                    <div class="trainer-img" style="background-image: url('/img/trainer3.jpg');"></div>
                     <div class="trainer-info">
+                        <div class="trainer-exp-badge">12 YEARS EXP</div>
                         <h3 class="trainer-name">Vikram Singh</h3>
                         <span class="trainer-spec">CrossFit &amp; Powerlifting</span>
                         <ul class="trainer-certs">
@@ -434,65 +435,89 @@
                 <span class="section-label">Gallery</span>
                 <h2 class="section-title">THE <span class="red">ARENA</span></h2>
             </div>
-            <div class="arena-nav">
-                <button class="arena-nav-btn" onclick="scrollArena(-1)"><i class="fas fa-chevron-left"></i></button>
-                <button class="arena-nav-btn" onclick="scrollArena(1)"><i class="fas fa-chevron-right"></i></button>
-            </div>
         </div>
         <div class="arena-carousel-wrapper">
-            <div id="galleryGrid" class="arena-carousel">
+            <button type="button" class="arena-nav-btn arena-nav-btn--side arena-nav-btn--prev" id="galleryPrev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="arena-nav-btn arena-nav-btn--side arena-nav-btn--next" id="galleryNext" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+            <div id="galleryGrid" class="arena-carousel" role="region" aria-label="Gallery carousel">
                 <!-- Dynamically loaded -->
+            </div>
+            <div class="arena-nav-bottom">
+                <button type="button" class="arena-nav-btn arena-nav-btn--bottom" id="galleryPrevBottom" aria-label="Previous image"><i class="fas fa-chevron-left"></i> Prev</button>
+                <button type="button" class="arena-nav-btn arena-nav-btn--bottom" id="galleryNextBottom" aria-label="Next image">Next <i class="fas fa-chevron-right"></i></button>
             </div>
         </div>
     </section>
 
-    <!-- TESTIMONIALS -->
-    <section style="padding: 120px 60px;">
-        <div class="section-label reveal">Real Results</div>
-        <h2 class="section-title reveal">MEMBERS<br /><span style="color: var(--red);">SPEAK</span></h2>
-        <div class="testi-grid reveal">
-            <div class="testi-card">
-                <div class="testi-quote">FIT24 completely changed my relationship with fitness. The coaches push you
-                    just enough, the vibe is electric, and the access fits my crazy schedule perfectly.</div>
-                <div class="testi-author">
-                    <div class="testi-avatar">R</div>
-                    <div>
-                        <div class="testi-name">Rohan Mehta</div>
-                        <div class="testi-meta">Member since 2022 &middot; Lost 18kg</div>
-                    </div>
+    <!-- Gallery fullscreen lightbox -->
+    <div id="galleryLightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox" hidden>
+        <button type="button" class="gallery-lightbox__close" id="lightboxClose" aria-label="Close"><i class="fas fa-times"></i></button>
+        <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--prev" id="lightboxPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--next" id="lightboxNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+        <div class="gallery-lightbox__content">
+            <img id="lightboxImg" src="" alt="Gallery image" />
+        </div>
+    </div>
+
+    <!-- TESTIMONIALS - Modern Carousel -->
+    <section id="testimonials" class="testi-section">
+        <h2 class="testi-section-title reveal">What Our Members Say</h2>
+        <div class="testi-rating-summary reveal">
+            <span class="testi-google-logo" aria-label="Google"><svg viewBox="0 0 24 24" width="32" height="32"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span>
+            <span class="testi-rating-text">4.8 / 5 Google Rating</span>
+            <span class="testi-rating-label">120+ Reviews</span>
+        </div>
+        <div class="testi-view-reviews-wrap">
+            <a href="https://www.google.com/search?q=fit24+jpnagar#lrd=0x3bae1553d90b1605:0x241f0a3c847cb555,1,,,," target="_blank" rel="noopener noreferrer" class="testi-view-reviews">
+            <span class="testi-view-reviews-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span>
+            View All Google Reviews
+            </a>
+        </div>
+        <div class="testi-carousel-wrapper reveal">
+            <button type="button" class="testi-carousel-btn testi-carousel-btn--prev" id="testiPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="testi-carousel-btn testi-carousel-btn--next" id="testiNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+            <div class="testi-carousel-track" id="testiCarousel">
+                <div class="testi-card">
+                    <div class="testi-card-quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testi-card-name">Rahul Mehta</p>
+                    <div class="testi-card-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testi-card-quote">The gym is well-equipped, spacious, and always kept clean. Hygienic and comfortable workout environment.</p>
+                    <span class="testi-card-badge">Verified Member</span>
                 </div>
-            </div>
-            <div class="testi-card">
-                <div class="testi-quote">I've been to gyms across the city. Nothing compares. The equipment is premium,
-                    the classes are genuinely challenging, and the community keeps you accountable.</div>
-                <div class="testi-author">
-                    <div class="testi-avatar">P</div>
-                    <div>
-                        <div class="testi-name">Priya Sharma</div>
-                        <div class="testi-meta">Member since 2021 &middot; Ran first marathon</div>
-                    </div>
+                <div class="testi-card">
+                    <div class="testi-card-quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testi-card-name">Priya Sharma</p>
+                    <div class="testi-card-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testi-card-quote">Trainers are exceptional, especially Arjun Sir. The overall vibe is great — nothing but good experiences.</p>
+                    <span class="testi-card-badge">Verified Member</span>
                 </div>
-            </div>
-            <div class="testi-card">
-                <div class="testi-quote">The boxing classes alone are worth it. Marcus is a world-class trainer and the
-                    midnight sessions when I finish late work are a lifesaver. 10/10 no questions.</div>
-                <div class="testi-author">
-                    <div class="testi-avatar">A</div>
-                    <div>
-                        <div class="testi-name">Arjun Nair</div>
-                        <div class="testi-meta">Member since 2023 &middot; Boxing champion</div>
-                    </div>
+                <div class="testi-card">
+                    <div class="testi-card-quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testi-card-name">Arjun Nair</p>
+                    <div class="testi-card-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testi-card-quote">My first gym experience and it's been amazing! Top-notch equipment, clean setup, and a super-positive vibe.</p>
+                    <span class="testi-card-badge">New Member</span>
                 </div>
-            </div>
-            <div class="testi-card">
-                <div class="testi-quote">As a working mom, I needed flexibility. FIT24 gives me that and more — great
-                    childcare hours, fast classes, and results I never thought possible in my 40s.</div>
-                <div class="testi-author">
-                    <div class="testi-avatar">S</div>
-                    <div>
-                        <div class="testi-name">Sneha Kapoor</div>
-                        <div class="testi-meta">Member since 2022 &middot; Gained strength +40%</div>
-                    </div>
+                <div class="testi-card">
+                    <div class="testi-card-quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testi-card-name">Meera Krishnan</p>
+                    <div class="testi-card-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testi-card-quote">5 months in and incredible transformation — physically and mentally. Best decision I made.</p>
+                    <span class="testi-card-badge">5-Month Member</span>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-card-quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testi-card-name">Sneha Kapoor</p>
+                    <div class="testi-card-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testi-card-quote">Premium equipment, genuinely challenging classes. The community keeps you accountable.</p>
+                    <span class="testi-card-badge">Verified Member</span>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-card-quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testi-card-name">Rohan Desai</p>
+                    <div class="testi-card-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testi-card-quote">Clean, modern, and motivating. Results within months. Highly recommend FIT24 JP Nagar.</p>
+                    <span class="testi-card-badge">Verified Member</span>
                 </div>
             </div>
         </div>
@@ -596,9 +621,9 @@
                         style="height: 70px; width: auto;"></a>
                 <p>Elite fitness for everyone. No limits, no excuses.</p>
             </div>
-            <div class="footer-col">
+            <div class="footer-col" role="navigation" aria-label="Programs">
                 <h4>Programs</h4>
-                <ul>
+                <ul role="list">
                     <li><a href="#classes">HIIT Blast</a></li>
                     <li><a href="#classes">Boxing</a></li>
                     <li><a href="#classes">Power Yoga</a></li>
@@ -607,16 +632,16 @@
                     <li><a href="#classes">Powerlifting</a></li>
                 </ul>
             </div>
-            <div class="footer-col">
+            <div class="footer-col" role="navigation" aria-label="Company">
                 <h4>Company</h4>
-                <ul>
+                <ul role="list">
                     <li><a href="#about">About Us</a></li>
                     <li><a href="#trainers">Our Coaches</a></li>
                 </ul>
             </div>
-            <div class="footer-col">
+            <div class="footer-col" role="navigation" aria-label="Support">
                 <h4>Support</h4>
-                <ul>
+                <ul role="list">
                     <li><a href="#" onclick="toggleChat(); return false;">Contact</a></li>
                 </ul>
             </div>
@@ -669,194 +694,9 @@
         <i class="fa-brands fa-whatsapp" style="font-size: 32px;" id="chatIcon"></i>
     </button>
 
-    <script>
-        // Modal functionality
-        function closeModals() {
-            document.querySelectorAll('.modal-overlay').forEach(el => el.classList.remove('active'));
-        }
-
-        function switchModal(modalId) {
-            closeModals();
-            const el = document.getElementById(modalId);
-            if (el) el.classList.add('active');
-        }
-
-        function toggleChat() {
-            const chatWindow = document.getElementById('chatWindow');
-            const chatIcon = document.getElementById('chatIcon');
-            const isOpen = chatWindow.style.opacity === '1';
-
-            if (!isOpen) {
-                chatWindow.style.opacity = '1';
-                chatWindow.style.pointerEvents = 'auto';
-                chatWindow.style.transform = 'translateY(0)';
-                chatIcon.className = 'fa-solid fa-xmark';
-                chatIcon.style.fontSize = '24px';
-            } else {
-                chatWindow.style.opacity = '0';
-                chatWindow.style.pointerEvents = 'none';
-                chatWindow.style.transform = 'translateY(20px)';
-                chatIcon.className = 'fa-brands fa-whatsapp';
-                chatIcon.style.fontSize = '32px';
-            }
-        }
-
-        let selectedPlan = '';
-        function openChatWithPlan(plan) {
-            selectedPlan = plan;
-            const chatWindow = document.getElementById('chatWindow');
-            if (chatWindow.style.opacity !== '1') {
-                toggleChat();
-            }
-            chatWindow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        const whatsappForm = document.getElementById('whatsappForm');
-        const enquirySuccess = document.getElementById('enquirySuccess');
-
-        whatsappForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const name = document.getElementById('waName').value.trim();
-            const email = document.getElementById('waEmail').value.trim();
-            const phone = document.getElementById('waPhone').value.trim();
-
-            // Clean phone number - remove spaces, dashes, +, and ensure country code
-            const cleanPhone = phone.replace(/[\s\-\+]/g, '');
-            const phoneWithCode = cleanPhone.startsWith('91') && cleanPhone.length === 12
-                ? cleanPhone
-                : '91' + cleanPhone.slice(-10);
-
-            const msgText = selectedPlan
-                ? `Hello, my name is ${name}. I hope you are doing well. I would like to kindly enquire about the *${selectedPlan}* plan available at FIT24.\n\nCould you please share more details regarding the program, membership options, and any other relevant information?\n\nThank you, and I look forward to your response.`
-                : `Hello, my name is ${name}. I hope you are doing well. I would like to kindly enquire about the fitness programs available at FIT24.\n\nCould you please share more details regarding the available programs, membership options, and any other relevant information?\n\nThank you, and I look forward to your response.`;
-
-            const leadData = {
-                name,
-                email,
-                phone: phoneWithCode
-            };
-
-            // Save to database
-            try {
-                await fetch('/api/leads', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(leadData)
-                });
-            } catch (err) {
-                console.error("Failed to save lead:", err);
-            }
-
-            // Show success message
-            whatsappForm.style.display = 'none';
-            enquirySuccess.style.display = 'flex';
-            enquirySuccess.style.flexDirection = 'column';
-
-            const whatsappMsg = encodeURIComponent(msgText);
-            const whatsappUrl = `https://wa.me/919164239420?text=${whatsappMsg}`;
-
-            setTimeout(() => {
-                window.open(whatsappUrl, '_blank');
-                // Close the chat window
-                const chatWindow = document.getElementById('chatWindow');
-                const chatIcon = document.getElementById('chatIcon');
-                chatWindow.style.opacity = '0';
-                chatWindow.style.pointerEvents = 'none';
-                chatWindow.style.transform = 'translateY(20px)';
-                chatIcon.className = 'fa-brands fa-whatsapp';
-                chatIcon.style.fontSize = '32px';
-                // Reset form
-                setTimeout(() => {
-                    whatsappForm.reset();
-                    whatsappForm.style.display = 'flex';
-                    enquirySuccess.style.display = 'none';
-                    selectedPlan = '';
-                }, 400);
-            }, 1500);
-        });
-
-
-        // Reveal animations on scroll
-        const reveals = document.querySelectorAll('.reveal');
-        function reveal() {
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 100;
-
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("visible");
-                }
-            }
-        }
-        window.addEventListener("scroll", reveal);
-        // Trigger once on load
-        reveal();
-
-        // Dynamic Gallery
-        async function loadGallery() {
-            const grid = document.getElementById('galleryGrid');
-            try {
-                const response = await fetch('/api/gallery-images');
-                const images = await response.json();
-
-                grid.innerHTML = images.map(img => `
-                    <div class="arena-item">
-                        <div class="facility-card">
-                            <div class="facility-img-wrapper">
-                                <img src="/img/${img}" alt="Gym Image" class="facility-img">
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
-
-                // Re-trigger reveal for new elements
-                reveal();
-            } catch (err) {
-                console.error("Failed to load gallery:", err);
-            }
-        }
-
-        function scrollArena(dir) {
-            const carousel = document.getElementById('galleryGrid');
-            const scrollAmount = carousel.offsetWidth;
-            carousel.scrollBy({ left: dir * scrollAmount, behavior: 'smooth' });
-        }
-
-        document.addEventListener('DOMContentLoaded', loadGallery);
-
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Mobile Menu Toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('open');
-            navLinks.classList.toggle('open');
-            navbar.classList.toggle('open');
-            document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
-        });
-
-        // Close menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('open');
-                navLinks.classList.remove('open');
-                navbar.classList.remove('open');
-                document.body.style.overflow = '';
-            });
-        });
-    </script>
+    <!-- Bootstrap JS (use /bootstrap/js/bootstrap.bundle.min.js for local) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="/js/main.js"></script>
 </body>
 
 </html>
