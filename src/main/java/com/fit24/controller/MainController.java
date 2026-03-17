@@ -2,15 +2,26 @@ package com.fit24.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
-import java.io.File;
+import org.springframework.web.bind.annotation.RequestBody;
+import com.fit24.model.User;
+import com.fit24.model.Lead;
+import org.springframework.beans.factory.annotation.Autowired;
+import com.fit24.repository.UserRepository;
+import com.fit24.repository.LeadRepository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Arrays;
-import java.util.stream.Collectors;
 
 @Controller
 public class MainController {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private LeadRepository leadRepository;
 
     @GetMapping("/")
     public String index() {
@@ -25,6 +36,37 @@ public class MainController {
     @GetMapping("/admin")
     public String adminDashboard() {
         return "admin-dashboard";
+    }
+
+    @GetMapping("/membership-form")
+    public String adminRegister() {
+        return "admin-register";
+    }
+
+    @PostMapping("/api/admin/register-user")
+    @ResponseBody
+    public String registerUser(@RequestBody User user) {
+        userRepository.save(user);
+        return "User registered successfully!";
+    }
+
+    @GetMapping("/api/admin/users")
+    @ResponseBody
+    public List<User> getRegisteredUsers() {
+        return userRepository.findAllByOrderByRegistrationDateDesc();
+    }
+
+    @PostMapping("/api/leads")
+    @ResponseBody
+    public String saveLead(@RequestBody Lead lead) {
+        leadRepository.save(lead);
+        return "Lead saved successfully!";
+    }
+
+    @GetMapping("/api/admin/leads")
+    @ResponseBody
+    public List<Lead> getLeads() {
+        return leadRepository.findAllByOrderByRegistrationDateDesc();
     }
 
     @GetMapping("/api/gallery-images")
