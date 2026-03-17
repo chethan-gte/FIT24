@@ -14,6 +14,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Arrays;
 
+import com.fit24.repository.PageVisitRepository;
+import com.fit24.model.PageVisit;
+import java.util.Map;
+import java.util.HashMap;
+
 @Controller
 public class MainController {
 
@@ -22,6 +27,9 @@ public class MainController {
 
     @Autowired
     private LeadRepository leadRepository;
+
+    @Autowired
+    private PageVisitRepository pageVisitRepository;
 
     @GetMapping("/")
     public String index() {
@@ -67,6 +75,16 @@ public class MainController {
     @ResponseBody
     public List<Lead> getLeads() {
         return leadRepository.findAllByOrderByRegistrationDateDesc();
+    }
+
+    @GetMapping("/api/admin/analytics")
+    @ResponseBody
+    public Map<String, Object> getAnalytics() {
+        Map<String, Object> stats = new HashMap<>();
+        stats.put("totalVisits", pageVisitRepository.count());
+        stats.put("uniqueVisitors", pageVisitRepository.countUniqueVisitors());
+        stats.put("recentVisits", pageVisitRepository.findTop10ByOrderByVisitTimeDesc());
+        return stats;
     }
 
     @GetMapping("/api/gallery-images")

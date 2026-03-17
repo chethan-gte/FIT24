@@ -205,9 +205,13 @@
                 <div class="stat-value" id="totalLeads">0</div>
                 <div class="stat-label">Total Leads (Chat)</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-value" id="leadsToday">0</div>
-                <div class="stat-label">Pending Reviews</div>
+            <div class="stat-card" style="border-left: 3px solid #3b82f6;">
+                <div class="stat-value" id="totalVisits">0</div>
+                <div class="stat-label">Total Website Visits</div>
+            </div>
+            <div class="stat-card" style="border-left: 3px solid #8b5cf6;">
+                <div class="stat-value" id="uniqueVisitors">0</div>
+                <div class="stat-label">Unique Visitors</div>
             </div>
         </div>
 
@@ -251,6 +255,26 @@
                 </tbody>
             </table>
         </div>
+
+        <div id="analyticsSection" style="margin-top: 60px;">
+            <h2
+                style="font-family: 'Bebas Neue', sans-serif; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-chart-simple" style="color: #3b82f6"></i> RECENT WEBSITE ACTIVITY
+            </h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>IP Address</th>
+                        <th>Page</th>
+                        <th>Device Info</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="activityTableBody">
+                    <!-- Data will be injected here -->
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <script>
@@ -264,10 +288,15 @@
                 const leadRes = await fetch('/api/admin/leads');
                 const leads = await leadRes.json();
 
+                // Fetch Website Analytics
+                const analyticsRes = await fetch('/api/admin/analytics');
+                const analytics = await analyticsRes.json();
+
                 // Update Analytics Cards
                 document.getElementById('totalMembers').textContent = users.length;
                 document.getElementById('totalLeads').textContent = leads.length;
-                document.getElementById('leadsToday').textContent = leads.length;
+                document.getElementById('totalVisits').textContent = analytics.totalVisits;
+                document.getElementById('uniqueVisitors').textContent = analytics.uniqueVisitors;
 
                 // Update Users Table
                 const userTable = document.getElementById('userTableBody');
@@ -301,6 +330,26 @@
                                 <td>${lead.email}</td>
                                 <td><a href="https://wa.me/${lead.phone}" target="_blank" style="color:#25D366; text-decoration:none"><i class="fa-brands fa-whatsapp"></i> ${lead.phone}</a></td>
                                 <td style="color: var(--muted)">Today ${time}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+
+                // Update Activity Table
+                const activityTable = document.getElementById('activityTableBody');
+                if (analytics.recentVisits.length === 0) {
+                    activityTable.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:30px;">No visit activity logged yet</td></tr>';
+                } else {
+                    activityTable.innerHTML = analytics.recentVisits.map(visit => {
+                        const time = new Date(visit.visitTime).toLocaleTimeString();
+                        const date = new Date(visit.visitTime).toLocaleDateString();
+                        const device = visit.userAgent.length > 50 ? visit.userAgent.substring(0, 47) + '...' : visit.userAgent;
+                        return `
+                            <tr>
+                                <td><code>${visit.ipAddress}</code></td>
+                                <td style="color:var(--red)">${visit.pageUrl}</td>
+                                <td style="font-size: 0.75rem; color: var(--muted)" title="${visit.userAgent}">${device}</td>
+                                <td style="font-size: 0.8rem">${date} ${time}</td>
                             </tr>
                         `;
                     }).join('');
