@@ -20,6 +20,7 @@ body {
   font-family: 'Barlow', sans-serif;
   font-weight: 400;
   overflow-x: hidden;
+  cursor: default;
 }
 
 /* MODALS */
@@ -621,9 +622,8 @@ footer { background: var(--black); padding: 80px 60px 40px; border-top: 1px soli
 ════════════════════════════════════════ */
 @media (max-width: 768px) {
 
-  body { cursor: auto; scroll-padding-top: 10px !important; }
+  body { cursor: default; scroll-padding-top: 10px !important; }
   html { scroll-padding-top: 10px !important; }
-  .cursor, .cursor-ring { display: none; }
   a, button, input, select { cursor: pointer; }
 
   /* ── NAV ── */
