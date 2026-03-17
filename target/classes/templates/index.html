@@ -101,29 +101,6 @@
         </div>
     </div>
 
-    <div class="modal-overlay" id="paymentModal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModals()">×</button>
-            <div class="modal-title">CHECKOUT</div>
-            <div id="paymentPlanDetails"
-                style="text-align: center; margin-bottom: 24px; color: var(--muted); font-size: 0.9rem; line-height: 1.6;">
-            </div>
-            <form id="paymentForm" onsubmit="event.preventDefault();">
-                <div class="form-group">
-                    <label>Payment Method</label>
-                    <select id="paymentMethod" required
-                        style="width: 100%; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); color: var(--white); font-family: inherit; outline: none; margin-bottom: 16px; -webkit-appearance: none; appearance: none;">
-                        <option value="" disabled selected style="color: #000;">Select a payment method</option>
-                        <option value="Card" style="color: #000;">Credit / Debit Card</option>
-                        <option value="UPI" style="color: #000;">UPI</option>
-                        <option value="COD" style="color: #000;">Pay at Gym (COD)</option>
-                    </select>
-                </div>
-                <button type="submit" class="modal-btn" id="confirmPaymentBtn">Confirm Payment</button>
-            </form>
-        </div>
-    </div>
-
     <!-- HERO (Bootstrap grid + responsive) -->
     <section class="hero">
         <div class="hero-bg" aria-hidden="true"></div>
@@ -234,7 +211,7 @@
                     <div class="class-name">HIIT Blast</div>
                     <div class="class-desc">Maximum burn in minimum time. 45-min full-body circuits.</div>
                 </div>
-                <div class="class-hover">BOOK NOW &rarr;</div>
+                <div class="class-hover" role="button" tabindex="0" onclick="openChatWithPlan('HIIT Blast')">BOOK NOW &rarr;</div>
             </div>
             <div class="class-card">
                 <div class="class-card-bg"></div>
@@ -245,7 +222,7 @@
                     <div class="class-name">Boxing</div>
                     <div class="class-desc">Master technique and destroy stress. All skill levels welcome.</div>
                 </div>
-                <div class="class-hover">BOOK NOW &rarr;</div>
+                <div class="class-hover" role="button" tabindex="0" onclick="openChatWithPlan('Boxing')">BOOK NOW &rarr;</div>
             </div>
             <div class="class-card">
                 <div class="class-card-bg"></div>
@@ -256,7 +233,7 @@
                     <div class="class-name">Power Yoga</div>
                     <div class="class-desc">Strength through stillness. Flexibility meets focus.</div>
                 </div>
-                <div class="class-hover">BOOK NOW &rarr;</div>
+                <div class="class-hover" role="button" tabindex="0" onclick="openChatWithPlan('Power Yoga')">BOOK NOW &rarr;</div>
             </div>
             <div class="class-card">
                 <div class="class-card-bg"></div>
@@ -267,7 +244,7 @@
                     <div class="class-name">Spin Class</div>
                     <div class="class-desc">High-energy indoor cycling to burn calories and build endurance.</div>
                 </div>
-                <div class="class-hover">BOOK NOW &rarr;</div>
+                <div class="class-hover" role="button" tabindex="0" onclick="openChatWithPlan('Spin Class')">BOOK NOW &rarr;</div>
             </div>
             <div class="class-card">
                 <div class="class-card-bg"></div>
@@ -278,7 +255,7 @@
                     <div class="class-name">Powerlifting</div>
                     <div class="class-desc">Master the big three lifts. Get stronger, build muscle.</div>
                 </div>
-                <div class="class-hover">BOOK NOW &rarr;</div>
+                <div class="class-hover" role="button" tabindex="0" onclick="openChatWithPlan('Powerlifting')">BOOK NOW &rarr;</div>
             </div>
             <div class="class-card">
                 <div class="class-card-bg"></div>
@@ -289,7 +266,7 @@
                     <div class="class-name">Mobility</div>
                     <div class="class-desc">Improve range of motion, prevent injury, and feel better.</div>
                 </div>
-                <div class="class-hover">BOOK NOW &rarr;</div>
+                <div class="class-hover" role="button" tabindex="0" onclick="openChatWithPlan('Mobility')">BOOK NOW &rarr;</div>
             </div>
         </div>
     </section>

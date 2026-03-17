@@ -362,6 +362,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    closeModals(); // Ensure no modal is shown on home page load
     bindGalleryNavButtons();
     loadGallery();
     initTestimonialCarousel();

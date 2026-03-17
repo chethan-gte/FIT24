@@ -884,7 +884,7 @@ section {
 }
 
 .class-card:nth-child(5) .class-card-bg {
-  background: url('/img/strength.png') center/cover no-repeat;
+  background: url('/img/hero.png') center/cover no-repeat;
   filter: hue-rotate(60deg);
 }
 
