@@ -1,0 +1,24 @@
+# FIT24 - URL Rewriting for Hostinger
+RewriteEngine On
+RewriteBase /
+DirectoryIndex index.php
+
+# Page routes (clean URLs)
+RewriteRule ^admin-login$ admin-login.php [L,QSA]
+RewriteRule ^admin$ admin.php [L,QSA]
+RewriteRule ^membership-form$ membership-form.php [L,QSA]
+RewriteRule ^join$ membership-form.php [L,QSA]
+RewriteRule ^bmi-calculator$ bmi-calculator.php [L,QSA]
+
+# API routes
+RewriteRule ^api/gallery-images$ api/gallery-images.php [L,QSA]
+RewriteRule ^api/admin/login$ api/admin/login.php [L,QSA]
+RewriteRule ^api/admin/logout$ api/admin/logout.php [L,QSA]
+RewriteRule ^api/admin/users$ api/users.php [L,QSA]
+RewriteRule ^api/admin/leads$ api/leads.php [L,QSA]
+RewriteRule ^api/admin/analytics$ api/analytics.php [L,QSA]
+RewriteRule ^api/admin/register-user$ api/register-user.php [L,QSA]
+RewriteRule ^api/leads$ api/save-lead.php [L,QSA]
+
+# Redirect old BMI URL
+RewriteRule ^bmi-calculator\.html$ /bmi-calculator [R=301,L]
