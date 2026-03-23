@@ -263,8 +263,6 @@
   .plan-card .plan-features { margin-bottom: 20px; }
   .plan-card .plan-features li { padding: 8px 0; font-size: 0.82rem; }
   .plan-price { font-size: 3.5rem; }
-  .trainer-name { font-size: 1.8rem; }
-  .trainer-exp-badge { margin-bottom: 8px; padding: 6px 12px; font-size: 0.9rem; }
   .marquee-track span { font-size: 0.85rem; padding: 0 16px; }
   .arena-carousel-wrapper { padding: 0 16px; }
   .arena-nav-btn--bottom { min-width: 100px; height: 44px; padding: 0 20px; font-size: 0.8rem; }
@@ -294,17 +292,13 @@
 
 @media (max-width: 1024px) {
   .trainers-container { padding: 0 24px !important; }
-  .trainer-img { aspect-ratio: 4/3; }
+  .trainer-img { aspect-ratio: 4/5; }
 }
 @media (max-width: 768px) {
   .trainers-container { padding: 0 16px !important; }
-  .trainer-img { aspect-ratio: 4/3; }
-  .trainer-info { padding: 24px; }
-  .trainer-name { font-size: 1.8rem; }
+  .trainer-img { aspect-ratio: 4/5; }
 }
 @media (max-width: 480px) {
   .trainers-container { padding: 0 12px !important; }
-  .trainer-img { aspect-ratio: 1/1; }
-  .trainer-info { padding: 20px; }
-  .trainer-name { font-size: 1.6rem; }
+  .trainer-img { aspect-ratio: 4/5; }
 }
